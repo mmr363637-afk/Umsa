@@ -527,9 +527,13 @@ footer img{height:30px; opacity:.72}
 .member-extra.on{display:block; animation:fadeUp .28s ease both}
 @keyframes fadeUp{from{opacity:0; transform:translateY(-4px)} to{opacity:1; transform:none}}
 
+.drawer .who small{overflow-wrap:anywhere; word-break:break-word}
 .mem-chip{display:inline-block; margin-inline-start:6px; font-size:10.5px; font-weight:700; padding:2px 7px;
   border-radius:999px; color:#1a1206; background:linear-gradient(180deg,#f0cb82,#d8a94f); vertical-align:middle}
 .stat.gold b{color:var(--gold)}
+
+.build-tag{display:inline-block; margin-inline-start:10px; font-size:10px; direction:ltr;
+  color:var(--muted2); opacity:.65; letter-spacing:.02em}
 </style>
 </head>
 <body class="booting">
@@ -646,7 +650,7 @@ footer img{height:30px; opacity:.72}
             </div>
             <div class="field">
               <label class="lbl" for="studentId">شماره دانشجویی <span class="req">*</span></label>
-              <input class="inp" id="studentId" name="studentId" type="text" inputmode="numeric" data-ltr placeholder="مثال: 401234567" required maxlength="14">
+              <input class="inp" id="studentId" name="studentId" type="text" inputmode="numeric" data-ltr placeholder="مثال: 401234567" required maxlength="20">
               <small class="msg" data-for="studentId"></small>
             </div>
             <div class="field">
@@ -909,6 +913,7 @@ footer img{height:30px; opacity:.72}
     <div class="f-brand">
       <img src="data:image/png;base64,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" alt="UMSA">
       <span>© ۱۴۰۵ — انجمن علمی دانشجویان پزشکی دانشگاه علوم پزشکی ارومیه (UMSA)</span>
+      <span class="build-tag" id="buildTag" title="شناسه نسخه — برای بررسی اینکه آخرین فایل منتشر شده"></span>
     </div>
     <div class="f-social">
       <a class="soc" href="https://t.me/UMSA_Urmia" target="_blank" rel="noopener">
@@ -1017,7 +1022,7 @@ footer img{height:30px; opacity:.72}
    • Works fully offline (localStorage). Set SUPABASE_URL/KEY to also POST.
    • Optionally POSTs to /api/register when served by the bundled server.js
    ========================================================================= */
-const CONFIG = {"SUPABASE_URL": "https://qylxqzzuzwwbhwglxhme.supabase.co", "SUPABASE_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF5bHhxenp1end3Ymh3Z2x4aG1lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk5OTgxNTQsImV4cCI6MjEwNTU3NDE1NH0.uFfTOFXzENwQPfk1QmgOtnu3KYMIzI0CJZdaqC1ofUI", "SUPABASE_TABLE": "workshop_registrations", "support": "@Mahdimr3", "event": "forensic-visit-1405", "capacity": 40, "deadlineIso": "2026-12-16T23:59:59+03:30"};
+const CONFIG = {"version": "1.5", "build": "2026-12-09 05:40 · 48426e", "SUPABASE_URL": "https://qylxqzzuzwwbhwglxhme.supabase.co", "SUPABASE_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF5bHhxenp1end3Ymh3Z2x4aG1lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk5OTgxNTQsImV4cCI6MjEwNTU3NDE1NH0.uFfTOFXzENwQPfk1QmgOtnu3KYMIzI0CJZdaqC1ofUI", "SUPABASE_TABLE": "workshop_registrations", "support": "@Mahdimr3", "event": "forensic-visit-1405", "capacity": 40, "deadlineIso": "2026-12-16T23:59:59+03:30"};
 
 const $  = (s,r=document)=>r.querySelector(s);
 const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
@@ -1195,11 +1200,16 @@ async function refreshCapacity(bump = 0){
   fill.style.width = Math.min(100, n / CAP_MAX * 100) + '%';
   return n;
 }
+if(CONFIG.version){
+  const bt = $('#buildTag');
+  if(bt) bt.textContent = 'v' + CONFIG.version + ' · ' + (CONFIG.build || '');
+}
+
 refreshCapacity();
 
 /* ---------- input niceties ---------- */
 $('#studentId').addEventListener('input', e=>{
-  e.target.value = toEn(e.target.value).replace(/\D/g,'').slice(0,14);
+  e.target.value = toEn(e.target.value).replace(/\D/g,'').slice(0,20);
 });
 $('#telegram').addEventListener('input', e=>{
   let v = e.target.value.trim().replace(/^https?:\/\/(t\.me|telegram\.me)\//i,'').replace(/\s/g,'');
@@ -1245,7 +1255,7 @@ const RULES = {
 
     const sid = toEn($('#studentId').value).trim();
     if(!sid) errs.studentId = 'شماره دانشجویی الزامی است';
-    else if(!/^\d{6,14}$/.test(sid)) errs.studentId = 'شماره دانشجویی را فقط با رقم (۶ تا ۱۴ رقم) وارد کنید';
+    else if(!/^\d{6,20}$/.test(sid)) errs.studentId = 'شماره دانشجویی را فقط با رقم (۶ تا ۲۰ رقم) وارد کنید';
 
     const tg = $('#telegram').value.trim();
     if(!tg) errs.telegram = 'آیدی تلگرام الزامی است (برای هماهنگی و اعلام نتیجه)';
@@ -1844,5 +1854,5 @@ initialRender = false;
   }
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a66f28b4dcd5bb38',t:'MTc5Njc2ODQ0Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a66f28b4dcd5bb38',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
